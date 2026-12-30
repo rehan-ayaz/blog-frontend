@@ -1,0 +1,105 @@
+.cf-google-ad {
+  margin-block: 1.5rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.cf-google-ad-unit {
+  margin-inline: auto;
+}
+
+.cf-google-privacy {
+  position: fixed;
+  z-index: 1100;
+  inset: auto 1rem 1rem auto;
+  width: min(25rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--cf-divider);
+  border-radius: 1rem;
+  background: var(--cf-site-surface);
+  color: var(--cf-site-text);
+  box-shadow: 0 1rem 3rem rgb(32 54 86 / 16%);
+}
+
+.cf-google-privacy h2 {
+  margin: 0 0 .4rem;
+  font-size: 1.125rem;
+}
+
+.cf-google-privacy p {
+  margin-bottom: .75rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.cf-google-privacy-options,
+.cf-google-privacy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1rem;
+}
+
+.cf-google-privacy-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .875rem;
+}
+
+.cf-google-privacy-actions {
+  margin-top: .75rem;
+}
+
+.cf-google-privacy-button,
+.cf-google-privacy-actions .btn {
+  min-height: 2.5rem;
+  padding: .45rem .8rem;
+  font-size: .875rem;
+}
+
+.cf-google-privacy-button {
+  border: 1px solid var(--cf-divider);
+  border-radius: 1.5rem;
+  background: var(--cf-site-surface);
+  color: inherit;
+}
+
+.cf-google-privacy-button:hover {
+  background: var(--cf-site-section);
+}
+
+.cf-google-privacy-link {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.cf-home-ad-before:has(.cf-google-ad, .cf-ad-slot-preview) { margin-bottom: 16px; }
+.cf-home-ad-after:has(.cf-google-ad, .cf-ad-slot-preview) { margin-top: 16px; }
+.cf-home-ad-between:has(.cf-google-ad, .cf-ad-slot-preview) { margin-block: 12px; }
+.cf-ad-slot-preview {
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 12px;
+  border: 2px dashed var(--cf-site-warning);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--cf-site-warning) 12%, var(--cf-site-surface));
+  color: var(--cf-site-heading);
+  text-align: center;
+}
+
+@media (width < 992px) {
+  .cf-home-ad-sidebar { display: none; }
+}
+
+@media (max-width: 767px) {
+  .cf-ad-slot-preview { font-size: 0.875rem; }
+}

@@ -1,0 +1,48 @@
+.card {
+  --avatar-size: clamp(3.25rem, 10vw, 5rem);
+  display: grid;
+  grid-template-columns: var(--avatar-size) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+  margin-block-start: clamp(1.5rem, 5vw, 3rem);
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--cf-divider, #e4e7ec);
+  border-radius: 0.875rem;
+  background: color-mix(in srgb, var(--cf-primary, #2f2fe4) 4%, var(--cf-site-surface, #fff));
+}
+
+.avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+}
+
+.avatar > :global(.cf-profile-avatar) {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  line-height: 1.35;
+}
+
+.name a {
+  color: var(--cf-site-heading, #1a1953);
+}
+
+.name a:is(:hover, :focus-visible) {
+  color: var(--cf-primary, #2f2fe4);
+}
+
+.bio {
+  margin: 0;
+  line-height: 1.55;
+}
+

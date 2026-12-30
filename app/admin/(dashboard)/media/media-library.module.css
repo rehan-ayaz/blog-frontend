@@ -1,0 +1,54 @@
+.search { width: min(15rem, 40vw); min-width: 0; }
+.workspace .toolbar:global(.cf-panel-toolbar) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px var(--cf-panel-pad) 16px;
+}
+.tabs, .tools, .viewSwitch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tools { gap: 8px; }
+.tabs > a, .viewSwitch > button, .tools > button, .selectionActions > button { min-height: 38px; }
+.selectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 0 100%;
+}
+@container (max-width: 460px) {
+  .workspace .toolbar:global(.cf-panel-toolbar) { align-items: flex-start; flex-direction: column; }
+  .selectionActions { flex-basis: auto; }
+}
+
+/* Use the available admin workspace width, not the viewport or sidebar. */
+.workspace :global(.cf-media-form) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.2fr) auto;
+}
+.workspace :global(.cf-media-form) > *,
+.workspace :global(.cf-media-info) > *,
+.workspace :global(.cf-media-alt-row) > :global(.cf-cell-meta) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.workspace :global(.cf-media-upload-drop) { white-space: normal; }
+.workspace :global(.cf-list-filters[data-filters="one"]) {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+.workspace .tools, .workspace .viewSwitch, .workspace .selectionActions { max-inline-size: 100%; }
+@container (max-width: 900px) {
+  .workspace :global(.cf-media-form) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 660px) {
+  .workspace :global(.cf-media-form),
+  .workspace :global(.cf-list-filters[data-filters="one"]) { grid-template-columns: minmax(0, 1fr); }
+  .workspace :global(.cf-media-form) > button { justify-self: start; }
+}

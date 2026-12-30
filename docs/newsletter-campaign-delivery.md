@@ -1,0 +1,6 @@
+# Newsletter campaign delivery
+- Apply migration 029 before deploying. No existing subscriber is automatically opted into marketing. New public signups or explicitly recorded consent qualify; unsubscribed and unconsented recipients are excluded. Existing active subscribers need documented consent before sending.
+- Use the existing verified, active site email provider (SMTP, OAuth or Resend). A missing provider or invalid canonical URL blocks dispatch. Test sends require an opted-in test subscriber and do not start bulk campaigns.
+- Send Now confirms the current exact audience count and queues independent per-recipient messages. Resume checks pending jobs; the existing authorized site-email scheduler also advances campaign jobs. Configure the scheduler in production for delivery when the browser is closed.
+- A confirmed acceptance is not proof of inbox delivery. Temporary failures retry up to four attempts. Unknown acceptance requires review; never automatically resend. Signed unsubscribe links suppress subsequent sends, with no change on link preview GET.
+- Local isolated PostgreSQL test: run the newsletter fixture through scripts/security-regression.mjs using CONTENTFLOW_TEST_LOCAL_FIXTURES=1. The full QA suites include this fixture. No real emails are used in automated tests.

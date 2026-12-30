@@ -1,0 +1,127 @@
+.workspace { width: 100%; max-width: 76rem; }
+.layout { display: grid; gap: var(--cf-gap); min-width: 0; }
+.form.form { gap: 0; }
+
+.section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding-block: clamp(16px, 3cqi, 24px);
+  border-top: 1px solid var(--cf-border);
+}
+
+.sectionHeading h3 {
+  margin: 0;
+  color: var(--cf-title);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.sectionHeading p,
+.note {
+  margin: 4px 0 0;
+  color: var(--cf-muted);
+  font-size: 13px;
+}
+
+.sectionTop,
+.footer,
+.cacheBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.details,
+.branding,
+.preferences {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 14px;
+}
+
+.asset {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--cf-border);
+  border-radius: 10px;
+}
+
+.asset :global(.cf-image-uploader-head),
+.asset :global(.cf-image-uploader-tabs) { flex-wrap: wrap; }
+
+.asset :global(.cf-image-uploader-tabs) { gap: 4px; }
+
+.asset :global(.cf-button-small) {
+  min-height: 32px;
+  padding-inline: 8px;
+}
+
+.asset :global(.cf-image-dropzone-contain .cf-image-preview-wrap) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 72px;
+  padding: 8px;
+  aspect-ratio: auto;
+}
+
+.asset :global(.cf-image-preview-img) {
+  width: 100%;
+  max-width: 42px;
+  height: 42px;
+  justify-self: start;
+}
+
+.logo :global(.cf-image-preview-img) { max-width: 156px; }
+
+.asset :global(.cf-image-remove-icon) {
+  position: static;
+  grid-column: 3;
+  grid-row: 1;
+  width: 32px;
+  height: 32px;
+  border-color: var(--cf-border);
+  border-radius: 8px;
+  background: var(--cf-surface-muted);
+  color: var(--cf-muted);
+}
+
+.asset :global(.cf-image-remove-icon:hover) {
+  background: var(--cf-error-bg);
+  color: var(--cf-error-text);
+  transform: none;
+}
+
+.asset :global(.cf-image-preview-overlay) {
+  position: static;
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+.asset :global(.cf-image-empty-trigger) {
+  min-height: 72px;
+  padding: 8px;
+}
+
+.asset :global(.cf-image-empty-trigger .cf-panel-icon) { display: none; }
+
+.preferences { align-items: end; }
+.indexing { min-height: var(--cf-control-size); }
+
+.darkAsset :global(.cf-image-dropzone-contain .cf-image-preview-wrap) { background: #171d2b; }
+
+.footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--cf-border);
+}
+
+.cacheBody p { margin: 0; }
+

@@ -1,0 +1,831 @@
+/* ==========================================================================
+   ContentFlow Admin Design System
+   Unified Light & Dark Theme Tokens + Standardized Component Rules
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+    /* ContentFlow Variable Mapping (Light) */
+    --black: #000000;
+    --white: #ffffff;
+    --white-color: #ffffff;
+    --off-white: #f8f8f8;
+    --border-color: #efefef;
+    --muted: #6c757d;
+    --primary: #2F2FE4;
+    --primary-light: #2F2FE4;
+    --secondary: #1A1953;
+    --secondary-light: #162E93;
+    --danger: #e81a46;
+    --danger-light: #ed4b71;
+    --success: #6ca329;
+    --success-light: #79b530;
+    --info: #07a8ff;
+    --info-light: #5fc5ff;
+    --warning: #ffa000;
+    --warning-light: #ffb448;
+    --dark: #080616;
+    --dark-light: #1A1953;
+    --light: #dae0e5;
+    --light-light: #d3d9df;
+    --txt: #181818;
+    --text: #181818;
+    --title-color: #1A1953;
+    --hover-color: #162E93;
+
+    /* Semantic Design System Tokens (Light) */
+    --sd-primary: #2F2FE4;
+    --sd-primary-hover: #162E93;
+    --sd-primary-soft: rgba(47, 47, 228, 0.12);
+    --sd-secondary: #1A1953;
+    --sd-success: #6ca329;
+    --sd-success-soft: rgba(108, 163, 41, 0.14);
+    --sd-info: #07a8ff;
+    --sd-info-soft: rgba(7, 168, 255, 0.14);
+    --sd-warning: #ffa000;
+    --sd-warning-soft: rgba(255, 160, 0, 0.14);
+    --sd-danger: #e81a46;
+    --sd-danger-soft: rgba(232, 26, 70, 0.12);
+    --sd-on-accent: #ffffff;
+
+    --sd-bg: #f8f8f8;
+    --sd-surface: #ffffff;
+    --sd-surface-alt: #f4f7fc;
+    --sd-header-bg: #ffffff;
+    --sd-sidebar-bg: #1A1953;
+    --sd-sidebar-text: #c2c7d8;
+    --sd-sidebar-active: #ffffff;
+    --sd-input-bg: #ffffff;
+
+    --sd-text: #181818;
+    --sd-title: #1A1953;
+    --sd-text-muted: #6c757d;
+    --sd-border: #efefef;
+    --sd-border-strong: #dce1e8;
+
+    --sd-shadow-sm: none;
+    --sd-shadow-md: none;
+    --sd-shadow-lg: none;
+
+    /* Typography & Layout Scale */
+    --sd-font-family: 'Momo Trust Sans', sans-serif;
+    --sd-fs-xs: 0.6875rem;
+    --sd-fs-sm: 0.75rem;
+    --sd-fs-md: 0.8125rem;
+    --sd-fs-base: 0.875rem;
+    --sd-fs-lg: 1rem;
+    --sd-fs-xl: 1.25rem;
+    --sd-fs-2xl: 1.5rem;
+
+    --sd-radius-sm: 4px;
+    --sd-radius-md: 6px;
+    --sd-radius-lg: 10px;
+    --sd-radius-pill: 9999px;
+
+    --sd-sidebar-width: 260px;
+    --sd-header-height: 70px;
+    --sd-transition: 0.2s ease;
+
+    /* Auth CSS Variables */
+    --main-white: #ffffff;
+    --main-txt-color: #666666;
+    --main-title-color: #333333;
+    --main-border-color: #e4e4e4;
+    --main-color: #2F2FE4;
+}
+
+[data-theme="dark"] {
+    /* ContentFlow Variable Mapping (Dark) */
+    --white: #13122D;
+    --white-color: #ffffff;
+    --off-white: #080616;
+    --border-color: #2B2A63;
+    --muted: #9aa1c2;
+    --primary: #2F2FE4;
+    --primary-light: #2F2FE4;
+    --secondary: #1A1953;
+    --dark: #080616;
+    --txt: #eaecf5;
+    --text: #eaecf5;
+    --title-color: #eaecf5;
+    --hover-color: #162E93;
+
+    /* Semantic Design System Tokens (Dark) */
+    --sd-primary: #2F2FE4;
+    --sd-primary-hover: #162E93;
+    --sd-primary-soft: rgba(47, 47, 228, 0.22);
+    --sd-secondary: #1A1953;
+    --sd-success: #6ca329;
+    --sd-success-soft: rgba(108, 163, 41, 0.2);
+    --sd-info: #07a8ff;
+    --sd-info-soft: rgba(7, 168, 255, 0.18);
+    --sd-warning: #ffa000;
+    --sd-warning-soft: rgba(255, 160, 0, 0.18);
+    --sd-danger: #e81a46;
+    --sd-danger-soft: rgba(232, 26, 70, 0.18);
+    --sd-on-accent: #ffffff;
+
+    --sd-bg: #080616;
+    --sd-surface: #13122D;
+    --sd-surface-alt: #1A1953;
+    --sd-header-bg: #1A1953;
+    --sd-sidebar-bg: #1A1953;
+    --sd-sidebar-text: #a8b0cf;
+    --sd-sidebar-active: #ffffff;
+    --sd-input-bg: #1A1953;
+
+    --sd-text: #eaecf5;
+    --sd-title: #eaecf5;
+    --sd-text-muted: #9aa1c2;
+    --sd-border: #2B2A63;
+    --sd-border-strong: #39387A;
+
+    --sd-shadow-sm: none;
+    --sd-shadow-md: none;
+    --sd-shadow-lg: none;
+
+    /* Auth CSS Variables */
+    --main-white: #13122D;
+    --main-txt-color: #eaecf5;
+    --main-title-color: #FFFFFF;
+    --main-border-color: #2B2A63;
+    --main-color: #2F2FE4;
+}
+
+.cf-auth-logo-dark {
+    display: none;
+}
+[data-theme="dark"] .cf-auth-logo-light {
+    display: none;
+}
+[data-theme="dark"] .cf-auth-logo-dark {
+    display: inline-block;
+}
+
+/* ==========================================================================
+   Global Zero-Shadow Enforcement (Flat, Border-First Design System)
+   ========================================================================== */
+*,
+*::before,
+*::after,
+.card,
+.chart-card,
+.header-wrapper,
+.sidebar-wrapper,
+.btn,
+.ad-btn,
+.form-control,
+.form-select,
+.dropdown-menu,
+.notification-recent,
+.recent-notification,
+.user-info-box,
+.user-info-dropdown,
+.modal-content,
+.table,
+.alert,
+.badge,
+.shadow,
+.shadow-sm,
+.shadow-lg,
+.apexcharts-tooltip,
+.apexcharts-menu {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+.sd-theme-btn:focus-visible,
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+select:focus,
+input:focus,
+textarea:focus {
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Global Hover Stability: No lifting, floating, movement, outline, or border-color change */
+a:hover,
+button:hover,
+.btn:hover,
+.card:hover,
+.chart-card:hover,
+.sd-quick-action:hover,
+.sd-media-card:hover,
+.sd-theme-btn:hover,
+.dropdown-item:hover,
+.nav-link:hover,
+.page-link:hover,
+.sidebar-wrapper a:hover {
+    transform: none !important;
+    outline: none !important;
+}
+
+/* ==========================================================================
+   Base & Global Typography
+   ========================================================================== */
+body {
+    font-family: var(--sd-font-family);
+    font-size: var(--sd-fs-base);
+    line-height: 1.65;
+    color: var(--sd-text);
+    background-color: var(--sd-bg);
+    transition: background-color var(--sd-transition), color var(--sd-transition);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--sd-title);
+    line-height: 1.25;
+}
+
+.text-muted,
+.sd-muted {
+    color: var(--sd-text-muted) !important;
+}
+
+/* ==========================================================================
+   Header, Sidebar & Layout Chrome
+   ========================================================================== */
+.header-wrapper {
+    background-color: var(--sd-header-bg);
+    border-bottom: 1px solid var(--sd-border);
+    box-shadow: var(--sd-shadow-sm);
+    height: var(--sd-header-height);
+    transition: background-color var(--sd-transition), border-color var(--sd-transition);
+}
+
+.header-wrapper .search-bar input,
+.serch-wrapper .search-bar input {
+    background-color: var(--sd-surface-alt);
+    color: var(--sd-text);
+    border: 1px solid var(--sd-border);
+    border-radius: var(--sd-radius-pill);
+}
+
+.header-wrapper .search-bar input::placeholder {
+    color: var(--sd-text-muted);
+}
+
+.sidebar-wrapper {
+    background-color: var(--sd-sidebar-bg);
+    transition: background-color var(--sd-transition), width 0.25s ease, left 0.25s ease;
+}
+
+.sidebar-wrapper .main-menu > li > a {
+    color: var(--sd-sidebar-text);
+    border-radius: var(--sd-radius-md);
+    transition: background-color var(--sd-transition), color var(--sd-transition);
+}
+
+.sidebar-wrapper .main-menu > li > a:hover,
+.sidebar-wrapper .main-menu > li.active > a,
+.sidebar-wrapper .main-menu > li > a.active {
+    color: var(--sd-sidebar-active);
+}
+
+.sidebar-wrapper .sd-nav-section {
+    padding: 14px 20px 6px;
+    font-size: var(--sd-fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+body.mini-sidebar .sidebar-wrapper .sd-nav-section {
+    display: none;
+}
+
+/* ==========================================================================
+   Header Theme Switcher (Light / Dark / System)
+   ========================================================================== */
+.sd-theme-switcher {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.sd-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: var(--sd-radius-pill);
+    background-color: var(--sd-surface-alt);
+    border: 1px solid var(--sd-border-strong);
+    color: var(--sd-title);
+    font-size: var(--sd-fs-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--sd-transition);
+}
+
+.sd-theme-btn:hover {
+    background-color: var(--sd-surface);
+    color: var(--sd-primary);
+}
+
+.sd-theme-btn:focus-visible {
+    box-shadow: 0 0 0 3px var(--sd-primary-soft);
+}
+
+.sd-theme-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 168px;
+    padding: 6px;
+    background-color: var(--sd-surface);
+    border: 1px solid var(--sd-border);
+    border-radius: var(--sd-radius-lg);
+    box-shadow: var(--sd-shadow-md);
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: all 0.18s ease;
+}
+
+.sd-theme-switcher.open .sd-theme-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.sd-theme-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: var(--sd-text);
+    font-size: var(--sd-fs-md);
+    font-weight: 500;
+    border-radius: var(--sd-radius-md);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color var(--sd-transition), color var(--sd-transition);
+}
+
+.sd-theme-option:hover {
+    background-color: var(--sd-surface-alt);
+    color: var(--sd-primary);
+}
+
+.sd-theme-option.active {
+    background-color: var(--sd-primary-soft);
+    color: var(--sd-primary);
+}
+
+.sd-theme-option .sd-theme-check {
+    opacity: 0;
+    font-size: 12px;
+}
+
+.sd-theme-option.active .sd-theme-check {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Cards, Panels & Containers
+   ========================================================================== */
+.card,
+.chart-card {
+    background-color: var(--sd-surface);
+    border: 1px solid var(--sd-border);
+    border-radius: var(--sd-radius-lg);
+    box-shadow: var(--sd-shadow-sm);
+    color: var(--sd-text);
+    transition: background-color var(--sd-transition), border-color var(--sd-transition);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--sd-border);
+    padding: 16px 22px;
+}
+
+.card-header h4,
+.card-header h5,
+.card-title {
+    color: var(--sd-title);
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 20px 22px;
+}
+
+.card-footer {
+    background-color: transparent;
+    border-top: 1px solid var(--sd-border);
+    padding: 14px 22px;
+}
+
+/* ==========================================================================
+   Buttons & Interactive States
+   ========================================================================== */
+.btn,
+.ad-btn {
+    border-radius: var(--sd-radius-md);
+    font-size: var(--sd-fs-base);
+    font-weight: 500;
+    transition: all var(--sd-transition);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-success,
+.btn-danger,
+.btn-warning,
+.btn-info,
+.btn-dark,
+.squre-btn,
+.ad-btn {
+    color: var(--sd-on-accent) !important;
+}
+
+.btn-primary,
+.squre-btn {
+    background-color: var(--sd-primary);
+    border-color: var(--sd-primary);
+}
+
+.btn-primary:hover,
+.squre-btn:hover {
+    background-color: var(--sd-primary-hover);
+}
+
+.btn:focus-visible {
+    box-shadow: none !important;
+}
+
+.btn:disabled,
+.btn.disabled {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.btn-light-outline {
+    background-color: transparent;
+    border: 1px solid var(--sd-border-strong);
+    color: var(--sd-text) !important;
+}
+
+.btn-light-outline:hover {
+    color: var(--sd-primary) !important;
+    background-color: var(--sd-primary-soft);
+}
+
+/* ==========================================================================
+   Forms & Controls
+   ========================================================================== */
+.form-control,
+.form-select,
+select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="date"],
+textarea {
+    background-color: var(--sd-input-bg);
+    color: var(--sd-text);
+    border: 1px solid var(--sd-border-strong);
+    border-radius: var(--sd-radius-md);
+    font-size: var(--sd-fs-base);
+    transition: border-color var(--sd-transition), box-shadow var(--sd-transition), background-color var(--sd-transition);
+}
+
+.form-control:focus,
+.form-select:focus,
+select:focus,
+input:focus,
+textarea:focus {
+    background-color: var(--sd-input-bg);
+    color: var(--sd-text);
+    border-color: var(--sd-primary);
+    box-shadow: 0 0 0 3px var(--sd-primary-soft);
+}
+
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: var(--sd-text-muted);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-label,
+label {
+    color: var(--sd-title);
+    font-weight: 500;
+    font-size: var(--sd-fs-md);
+    margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   Tables & DataTables
+   ========================================================================== */
+.table {
+    color: var(--sd-text);
+    border-color: var(--sd-border);
+    font-size: var(--sd-fs-md);
+}
+
+.table thead th {
+    background-color: var(--sd-surface-alt);
+    color: var(--sd-title);
+    font-weight: 600;
+    border-bottom: 1px solid var(--sd-border);
+    white-space: nowrap;
+}
+
+.table td,
+.table th {
+    border-color: var(--sd-border);
+    vertical-align: middle;
+    padding: 12px 14px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--sd-surface-alt);
+    color: var(--sd-text);
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    color: var(--sd-text-muted) !important;
+    font-size: var(--sd-fs-md);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--sd-text) !important;
+    border-radius: var(--sd-radius-sm) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.page-item.active .page-link {
+    background: var(--sd-primary) !important;
+    border-color: var(--sd-primary) !important;
+    color: var(--sd-on-accent) !important;
+}
+
+.page-link {
+    background-color: var(--sd-surface);
+    border-color: var(--sd-border);
+    color: var(--sd-text);
+}
+
+.page-link:hover {
+    background-color: var(--sd-surface-alt);
+    color: var(--sd-primary);
+}
+
+/* ==========================================================================
+   Badges, Dropdowns, Modals & Tabs
+   ========================================================================== */
+.badge {
+    color: var(--sd-on-accent) !important;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: var(--sd-radius-pill);
+    font-size: var(--sd-fs-xs);
+}
+
+.sd-badge-soft-success {
+    background-color: var(--sd-success-soft);
+    color: var(--sd-success) !important;
+}
+
+.sd-badge-soft-warning {
+    background-color: var(--sd-warning-soft);
+    color: var(--sd-warning) !important;
+}
+
+.sd-badge-soft-danger {
+    background-color: var(--sd-danger-soft);
+    color: var(--sd-danger) !important;
+}
+
+.sd-badge-soft-info,
+.sd-badge-soft-primary {
+    background-color: var(--sd-primary-soft);
+    color: var(--sd-primary) !important;
+}
+
+.dropdown-menu,
+.notification-recent,
+.user-info-dropdown {
+    background-color: var(--sd-surface) !important;
+    border: 1px solid var(--sd-border) !important;
+    border-radius: var(--sd-radius-lg) !important;
+    box-shadow: var(--sd-shadow-md) !important;
+    color: var(--sd-text) !important;
+}
+
+.dropdown-item {
+    color: var(--sd-text);
+    font-size: var(--sd-fs-md);
+    border-radius: var(--sd-radius-sm);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--sd-surface-alt);
+    color: var(--sd-primary);
+}
+
+.modal-content {
+    background-color: var(--sd-surface);
+    border: 1px solid var(--sd-border);
+    border-radius: var(--sd-radius-lg);
+    box-shadow: var(--sd-shadow-lg);
+    color: var(--sd-text);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--sd-border);
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.nav-tabs {
+    border-bottom-color: var(--sd-border);
+}
+
+.nav-tabs .nav-link {
+    color: var(--sd-text-muted);
+    border-radius: var(--sd-radius-md) var(--sd-radius-md) 0 0;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--sd-surface);
+    color: var(--sd-primary);
+    border-color: var(--sd-border) var(--sd-border) transparent;
+}
+
+/* ==========================================================================
+   Dark Mode Specific Component Refinements
+   ========================================================================== */
+[data-theme="dark"] .notification-recent li,
+[data-theme="dark"] .user-info-dropdown li a {
+    color: var(--sd-text);
+    border-color: var(--sd-border);
+}
+
+[data-theme="dark"] .notification-recent li:hover,
+[data-theme="dark"] .user-info-dropdown li a:hover {
+    background-color: var(--sd-surface-alt);
+}
+
+[data-theme="dark"] .header-wrapper .user-info .user-name,
+[data-theme="dark"] .header-wrapper .header-controls a,
+[data-theme="dark"] .header-wrapper .header-controls svg {
+    color: var(--sd-title);
+}
+
+[data-theme="dark"] .ad-auth-wrapper .ad-auth-box {
+    background-color: var(--sd-surface);
+    border: 1px solid var(--sd-border);
+}
+
+[data-theme="dark"] .apexcharts-text,
+[data-theme="dark"] .apexcharts-legend-text {
+    fill: var(--sd-text-muted) !important;
+    color: var(--sd-text-muted) !important;
+}
+
+[data-theme="dark"] .apexcharts-gridline {
+    stroke: var(--sd-border) !important;
+}
+
+[data-theme="dark"] .apexcharts-tooltip {
+    background: var(--sd-secondary) !important;
+    border-color: var(--sd-border) !important;
+    color: var(--sd-text) !important;
+}
+
+/* ==========================================================================
+   Unified Light-Weight Outline Icons & Theme Visibility
+   ========================================================================== */
+.sd-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: middle;
+    flex-shrink: 0;
+    color: inherit;
+}
+
+.sd-icon {
+    width: 16px;
+    height: 16px;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: color var(--sd-transition), stroke var(--sd-transition);
+}
+
+.sd-icon-lg .sd-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.sd-empty-state .sd-icon {
+    width: 36px;
+    height: 36px;
+    opacity: 0.6;
+    margin-bottom: 10px;
+}
+
+/* Header Toggle & Action Icons (Light & Dark Contrast Fix) */
+.toggle-btn span,
+.toggle-btn span::before,
+.toggle-btn span::after {
+    background-color: var(--sd-title) !important;
+}
+
+.header-wrapper .header-links > a,
+.header-wrapper .search-toggle,
+.header-wrapper .notification-info {
+    color: var(--sd-title) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-wrapper .header-links > a:hover,
+.header-wrapper .search-toggle:hover,
+.header-wrapper .notification-info:hover {
+    color: var(--sd-primary) !important;
+}
+
+.header-wrapper .header-links .sd-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Sidebar Outline SVG Icon Override (prevents style.css solid fill override) */
+.side-menu-wrap ul li > a .icon-menu svg,
+.side-menu-wrap ul li.active > a .icon-menu svg,
+.side-menu-wrap ul li:hover > a .icon-menu svg {
+    width: 17px !important;
+    height: 17px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+}
+
+.sidebar-wrapper .main-menu > li > a {
+    color: var(--sd-sidebar-text);
+}
+
+.sidebar-wrapper .main-menu > li > a:hover,
+.sidebar-wrapper .main-menu > li.active > a,
+.sidebar-wrapper .main-menu > li.menu-open > a {
+    color: var(--sd-sidebar-active);
+}
+
+.sidebar-wrapper .main-menu > li.active > a .icon-menu,
+.sidebar-wrapper .main-menu > li > a:hover .icon-menu {
+    color: var(--sd-primary);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 991px) {
+    .sd-theme-btn .sd-theme-label {
+        display: none;
+    }
+}
+
+@media (max-width: 575px) {
+    .main-content {
+        padding: 16px;
+    }
+    .card-body {
+        padding: 16px;
+    }
+}
+
+/* Global Momo Trust Sans inheritance */
+body, h1, h2, h3, h4, h5, h6, button, input, select, textarea, .btn, .form-control, .form-select, .table, .card, .dropdown-menu, .modal-content { font-family: var(--sd-font-family); }

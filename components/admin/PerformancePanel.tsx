@@ -1,0 +1,30 @@
+"use client";
+import { AdminPanelHeader, AdminStatus } from "@/components/admin/AdminPage";
+import { useAdminResource } from "@/components/admin/useAdminResource";
+import styles from "./AutomatedTestingPanel.module.css";
+type Timing={count:number;failed:number;slow:number;active:number;peak:number;rejected:number;p95Ms:number|null;maxMs:number|null};
+type Data={updatedAt:string;vitals:{state:string;windowHours:number;latestHour:string|null;metrics:{name:string;count:number;p75:number|null;rating:string}[]};
+ http:Timing&{publicActive:number;publicPeak:number;publicReadLimit:number};
+ database:Timing&{thresholdMs:number;pool:{total:number;idle:number;waiting:number;max:number|null;connectionMode:string};slowQueries:{id:string;operation:string;count:number;meanMs:number;maxMs:number}[];postgres:{state:string;rows:{id:string;calls:number;meanMs:number;maxMs:number;totalMs:number}[]}};
+ cache:{redisConnected:boolean;redisHits:number;memoryHits:number;misses:number;evictions:number;coalesced:number;redisFailures:number;memoryEntries:number;memoryBytes:number;memoryLimitBytes:number;maxEntries:number;inFlight:number}};
+const ms=(n:number|null)=>n===null?"-":n+" ms";
+const mb=(n:number)=>(n/1024/1024).toFixed(2);
+const status=(s:string)=>s==="good"||s==="available"||s==="observed"?"success":s==="poor"||s==="unavailable"?"error":"pending";
+export default function PerformancePanel(){
+ const resource=useAdminResource<Data>("/api/admin/performance"),d=resource.data;
+ return <section className={styles.panel}><AdminPanelHeader title="Core Web Vitals & Scalability" description="Shared anonymous field metrics and local backend capacity signals."/>
+ <div className={styles.toolbar}><button className="cf-button cf-button-small" disabled={resource.loading} onClick={resource.reload}>Refresh metrics</button>{d&&<small>Updated {new Date(d.updatedAt).toLocaleString()}</small>}</div>
+ {resource.loading&&<div className={styles.loadingRow} role="status"><span className={styles.spinner} aria-hidden="true"/> Loading actual metrics…</div>}{resource.error&&<p className="cf-feedback cf-feedback-error" role="alert">{resource.error}</p>}
+ {d&&<><h3>Real-user Web Vitals</h3><p><AdminStatus value={status(d.vitals.state)} label={d.vitals.state}/>{" "}Last {d.vitals.windowHours} hourly windows. Histogram-based p75 upper bounds; not a CrUX or Lighthouse grade. At least 10 samples per metric. Latest observed hour: {d.vitals.latestHour?new Date(d.vitals.latestHour).toLocaleString():"None"}</p>
+ <div className={styles.vitalsGrid}>{d.vitals.metrics.map(m=><div className={styles.card} key={m.name}><span>{m.name} (p75)</span><strong>{m.p75==null?"-":m.name==="CLS"?m.p75:ms(m.p75)}</strong><small>{m.count} samples</small><AdminStatus value={status(m.rating)} label={m.rating}/></div>)}</div>
+ {!d.vitals.metrics.length&&<p>Shared telemetry unavailable. No success rating inferred.</p>}
+ <h3>API throughput & admission (current backend instance)</h3><div className={styles.metricGrid}>{[["Requests in current window",d.http.count],["HTTP p95 (upper bound)",ms(d.http.p95Ms)],["Peak public reads",d.http.publicPeak],["Active public / limit",d.http.publicActive+" / "+d.http.publicReadLimit],["5xx responses",d.http.failed],["Overload / rate rejections",d.http.rejected]].map(([label,value])=><div className={styles.card} key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
+ <h3>Database monitoring</h3><div className={styles.metricGrid}>{[["Queries measured",d.database.count],["Query p95",ms(d.database.p95Ms)],["Slow queries (≥500 ms)",d.database.slow],["Pool total / max",d.database.pool.total+" / "+(d.database.pool.max??"-")],["Idle / waiting",d.database.pool.idle+" / "+d.database.pool.waiting],["Query errors",d.database.failed]].map(([label,value])=><div className={styles.card} key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
+ <p>Connection mode: {d.database.pool.connectionMode}. Application measurements include pool wait time for shared query helper calls. No SQL text or parameters retained.</p>
+ <div className={styles.table}><table><thead><tr><th>Fingerprint</th><th>Operation</th><th>Slow count</th><th>Mean</th><th>Max</th></tr></thead><tbody>{d.database.slowQueries.map(q=><tr key={q.id}><td>{q.id}</td><td>{q.operation}</td><td>{q.count}</td><td>{ms(q.meanMs)}</td><td>{ms(q.maxMs)}</td></tr>)}</tbody></table>{!d.database.slowQueries.length&&<p>No slow queries observed in this instance window.</p>}</div>
+ <h3>PostgreSQL statement statistics</h3><AdminStatus value={status(d.database.postgres.state)} label={d.database.postgres.state}/>{d.database.postgres.state==="unavailable"?<p>pg_stat_statements is not available to the configured database role; the application timing above remains active.</p>:<div className={styles.table}><table><thead><tr><th>Query ID</th><th>Calls</th><th>Mean</th><th>Max</th><th>Total execution</th></tr></thead><tbody>{d.database.postgres.rows.map(q=><tr key={q.id}><td>{q.id}</td><td>{q.calls}</td><td>{ms(q.meanMs)}</td><td>{ms(q.maxMs)}</td><td>{ms(q.totalMs)}</td></tr>)}</tbody></table></div>}
+ <h3>Cache & memory (current backend instance)</h3><AdminStatus value={d.cache.redisConnected?"success":"pending"} label={d.cache.redisConnected?"Redis connected":"Redis unavailable; bounded fallback"}/><div className={styles.cacheGrid}>{[["Redis hits",d.cache.redisHits],["Memory hits",d.cache.memoryHits],["Misses",d.cache.misses],["Coalesced misses",d.cache.coalesced],["Fallback memory",mb(d.cache.memoryBytes)+" / "+mb(d.cache.memoryLimitBytes)+" MiB"],["Entries",d.cache.memoryEntries+" / "+d.cache.maxEntries],["Evictions",d.cache.evictions],["Redis failures",d.cache.redisFailures]].map(([label,value])=><div className={styles.card} key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
+ <p>Run the Scalability suite above for disposable HTTP, PostgreSQL and Redis tests. Instance counters reset on restart; production capacity requires a separate isolated deployment benchmark.</p></>}
+ </section>
+}
+

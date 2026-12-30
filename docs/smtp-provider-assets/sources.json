@@ -1,0 +1,12 @@
+{
+  "resend.png": {
+    "source": "https://cdn.resend.com/brand/resend-wordmark-black.png",
+    "sha256": "4405fe1e4919bbd34aabdff11d6ad4f60ad748a7cb9a258122052fb04dbb8825",
+    "bytes": 25217
+  },
+  "zoho-mail.svg": {
+    "source": "https://www.zohowebstatic.com/sites/zweb/images/productlogos/mail.svg",
+    "sha256": "3cb38a0c323bd83d2233453d98e049ab2543e198076d636e17ee126640609d3d",
+    "bytes": 2901
+  }
+}

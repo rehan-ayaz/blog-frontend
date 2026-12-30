@@ -1,0 +1,35 @@
+.picker { position: relative; min-width: 0; }
+.picker :is(.trigger,.search input):focus-visible { outline: 2px solid var(--cf-accent); outline-offset: 2px; }
+.picker .trigger { display: flex; gap: 9px; align-items: center; text-align: start; }
+.title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.chevron { margin-inline-start: auto; color: var(--cf-muted); }
+.trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.popover {
+  position: absolute; z-index: 15; inset-inline: 0; inset-block-start: calc(100% + 5px);
+  min-width: 0; padding: 6px; border: 1px solid var(--cf-border);
+  border-radius: 11px; background: var(--cf-surface); color: var(--cf-title);
+}
+.search { display: flex; align-items: center; gap: 7px; padding-inline: 8px; color: var(--cf-muted); border: 1px solid var(--cf-border); border-radius: 7px; }
+.search svg { flex: none; }
+.search input {
+  min-height: 32px; width: 100%; min-width: 0; color: var(--cf-title);
+  background: transparent; border: 0; border-radius: 3px; font: inherit; font-size: 13px;
+}
+.options { max-height: min(15rem, 42dvh); overflow: auto; overscroll-behavior: contain; margin: 5px 0 0; padding: 0; list-style: none; }
+.options li { min-height: 36px; padding: 5px 8px; display: flex; align-items: center; gap: 9px; border-radius: 6px; cursor: pointer; }
+.options li :is(img,svg), .trigger :is(img,svg) { flex: none; }
+.options li span { min-width: 0; overflow-wrap: anywhere; }
+.options li:hover, .options li[data-active="true"], .options li[aria-selected="true"] { background: var(--cf-accent-soft); }
+.check { color: var(--cf-accent); margin-inline-start: auto; }
+.empty { margin: 0; padding: 8px; color: var(--cf-muted); }
+
+.layout { display: grid; gap: var(--cf-gap); grid-template-columns: minmax(235px, .75fr) minmax(0, 1.25fr); align-items: start; }
+.layout > section { min-width: 0; overflow: visible; }
+.layout > section:focus-within { position: relative; z-index: 2; }
+.entry { display: grid; gap: 10px; min-width: 0; border: 1px solid var(--cf-border); border-radius: 9px; padding: 13px; background: var(--cf-surface-muted); }
+.entry:focus-within { position: relative; z-index: 1; }
+.entryFields { display: grid; grid-template-columns: minmax(130px, 2fr) minmax(0, 3fr); gap: 10px; }
+.controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.controls label { margin-inline-end: auto; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .entryFields { grid-template-columns: minmax(0, 1fr); } }

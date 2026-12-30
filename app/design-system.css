@@ -1,0 +1,82 @@
+body {
+  font-family: var(--cf-site-body-font, var(--font-momo), system-ui, sans-serif);
+  --cf-primary: var(--cf-site-primary, #2f2fe4);
+  --cf-primary-hover: var(--cf-site-primary-hover, #162e93);
+  --cf-navy: var(--cf-site-heading, #1a1953);
+  --cf-white: var(--cf-site-surface, #ffffff);
+  --cf-divider: color-mix(in srgb, var(--cf-site-text, #8f9bad) 18%, var(--cf-white));
+}
+
+.cf-profile-avatar {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cf-text, var(--cf-site-text, #8f9bad)) 14%, var(--cf-surface, var(--cf-site-surface, #fff)));
+  color: color-mix(in srgb, var(--cf-title, var(--cf-site-heading, #1a1953)) 55%, var(--cf-text, var(--cf-site-text, #8f9bad)));
+}
+.cf-profile-avatar::before,
+.cf-profile-avatar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: currentColor;
+}
+.cf-profile-avatar::before {
+  top: 23%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.cf-profile-avatar::after {
+  bottom: 23%;
+  width: 48%;
+  height: 23%;
+  border-radius: 999px 999px 35% 35%;
+}
+.cf-profile-avatar > img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.cf-profile-avatar > img[data-loaded="true"] { opacity: 1; }
+
+.cf-auth {
+  --main-color: var(--cf-admin-primary);
+  --sd-primary: var(--cf-admin-primary);
+  --sd-primary-hover: var(--cf-admin-primary-hover);
+  --sd-primary-soft: color-mix(in srgb, var(--cf-admin-primary) 12%, transparent);
+  --sd-on-accent: var(--cf-admin-on-primary);
+  --sd-font-family: var(--cf-admin-body-font);
+  --sd-title: var(--cf-admin-heading);
+  --sd-text: var(--cf-admin-text);
+  --sd-surface: var(--cf-admin-surface);
+  --sd-input-bg: var(--cf-admin-surface);
+  font-family: var(--cf-admin-body-font);
+  color: var(--cf-admin-text);
+}
+
+.cf-auth .ad-auth-box { background-color: var(--cf-admin-surface); }
+.cf-auth :is(h1, h2, h3) { font-family: var(--cf-admin-heading-font); color: var(--cf-admin-heading); }
+.cf-auth .ad-btn:hover { color: var(--cf-admin-on-primary-hover) !important; }
+
+.cf-auth :focus { outline: none; }
+
+.cf-auth .ad-auth-feilds .ad-input {
+  background-color: var(--sd-input-bg);
+  border-color: var(--main-border-color);
+  color: var(--main-title-color);
+}
+
+.cf-auth .ad-auth-feilds .ad-input:-webkit-autofill {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: var(--main-title-color);
+}

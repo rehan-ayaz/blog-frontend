@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node scripts/check-secret-files.mjs --pre-push

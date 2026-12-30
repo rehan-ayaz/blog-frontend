@@ -1,0 +1,10 @@
+# Using automatic schema
+- In a Post or Page editor, leave **Schema type** on **Automatic (recommended)**. New posts follow the global default. A Page gets WebPage, AboutPage or ContactPage based on its purpose and address.
+- Use the main form for titles, images and descriptions. Use the FAQ panel to add, reorder, hide or remove questions; only visible, nonduplicate entries are published and emitted in FAQPage JSON-LD.
+- Pick a specific type to override it, select **Disabled** to stop content-specific JSON-LD, or open **Advanced** to add a distinct custom entity. Existing explicit choices and custom text are stored, not rewritten. Shared WebSite and Organization markup stays active. The CMS blocks new custom duplicates of its generated entities.
+- **Preview schema** uses the editor inputs and settings, not the public HTML. In **SEO → Schema Manager**, use the health list and **Test Schema** with saved content. The list is recalculated on demand from the current settings; it is not a background crawler. Recent server-side rejected saves are recorded without the raw custom payload.
+- In **SEO → SEO Analyzer**, inspect the published URL for the actual HTML. Drafts don't emit public content markup, and valid schema doesn't promise Google rich results.
+
+## Maintainer notes
+The shared post and page builders explicitly map public fields and omit missing optional fields. New fields or types need a deliberate mapping, property validation, UI options where applicable and regression tests. Never reflect raw database rows into generated markup. Global settings use existing revalidation; post and page writes use the narrowest available content scope, including descendant breadcrumbs for page changes.
+The additive migration is `020_automatic_content_schema.sql`. It changes the default for future Posts without rewriting explicit existing choices, and adds Page schema/FAQ fields. Apply to your intended environment before running the updated API. Do not apply an unreviewed local migration to production.

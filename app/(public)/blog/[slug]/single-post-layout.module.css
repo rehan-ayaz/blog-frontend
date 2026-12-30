@@ -1,0 +1,73 @@
+@media (min-width: 992px) {
+  .postLayout {
+    display: grid;
+    /* Match the theme’s 8/4 columns, with its 24px horizontal gutter. */
+    grid-template-columns: minmax(0, calc(200% / 3 - 0.5rem)) minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+
+  .articleColumn { grid-area: 1 / 1; }
+  .lowerSections { grid-area: 2 / 1 / 3 / -1; }
+
+  .sidebarColumn {
+    grid-area: 1 / 2;
+    /* Include the complete sidebar in the row height so short posts never clip
+       or overlap its widgets or the full-width related/comment sections. */
+    align-self: stretch;
+  }
+
+  .stickySidebar {
+    --sticky-gap: 1rem;
+    position: sticky;
+    /* A short sidebar sticks at the top. A tall one scrolls with the page
+       until its bottom reaches the viewport, then stays sticky there. */
+    inset-block-start: min(var(--sticky-gap), calc(100vh - var(--sidebar-block-size, 0px) - var(--sticky-gap)));
+    inset-block-start: min(var(--sticky-gap), calc(100dvh - var(--sidebar-block-size, 0px) - var(--sticky-gap)));
+    overflow: visible;
+  }
+}
+
+.postLayout > * { min-inline-size: 0; }
+
+@media (width < 992px) {
+  .sidebarColumn { margin-block-start: 1.5rem; }
+}
+
+.tocTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tocTrigger::-webkit-details-marker { display: none; }
+
+.tocTrigger::after {
+  content: "";
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: 3px;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.toc[open] > .tocTrigger::after { transform: rotate(225deg); }
+.tocTrigger:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.tocSlide { display: grid; grid-template-rows: 1fr; }
+.tocLinks { min-block-size: 0; overflow: clip; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .toc[open] > .tocSlide { animation: toc-reveal 220ms ease-out; }
+  .tocTrigger::after { transition: transform 220ms ease-out; }
+}
+
+@keyframes toc-reveal {
+  from { grid-template-rows: 0fr; }
+  to { grid-template-rows: 1fr; }
+}

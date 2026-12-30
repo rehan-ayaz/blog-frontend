@@ -1,0 +1,32 @@
+node_modules/
+dist/
+backups/
+*.dump
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Local tooling, build and temporary artifacts
+.codex/
+.agents/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Private credentials and local deployment metadata
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+services/article-reader/native/
+__pycache__/
+*.pyc
+
+# Exclude retired provider metadata if an external CLI recreates it.
+.vercel/

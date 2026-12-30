@@ -1,0 +1,46 @@
+{
+  "name": "contentflow-cms",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app components lib backend/src backend/tests tests scripts",
+    "dev:api": "node scripts/local-api.mjs 4000",
+    "build:api": "npm --prefix backend run build",
+    "test:api": "npm --prefix backend test",
+    "test:security": "node scripts/security-regression.mjs",
+    "verify": "npm run check:secrets && npm --prefix backend run build && npm run test:all && npm run lint && npm run typecheck && npm run build",
+    "check:secrets": "node scripts/check-secret-files.mjs --working-tree",
+    "test:all": "node scripts/security-regression.mjs --all && node --test tests/secret-files.test.mjs"
+  },
+  "dependencies": {
+    "cloudinary": "^2.12.1",
+    "franc-min": "^6.2.0",
+    "htmlparser2": "12.0.0",
+    "iso-639-3": "^3.0.1",
+    "monaco-editor": "0.58.0",
+    "next": "^15.3.0",
+    "parse5": "8.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sanitize-html": "^2.17.0",
+    "transliteration": "2.7.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.3",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/sanitize-html": "^2.16.0",
+    "eslint": "9.39.1",
+    "eslint-config-next": "15.5.29",
+    "typescript": "^5.8.2"
+  },
+  "overrides": {
+    "postcss": "8.5.34"
+  }
+}

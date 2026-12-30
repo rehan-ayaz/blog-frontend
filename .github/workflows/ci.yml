@@ -1,0 +1,77 @@
+name: Project Checks
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Isolated verification suite
+        required: true
+        type: choice
+        default: all-checks
+        options: [all-checks, all-tests, authentication, posts, seo, api, rate-limits, cors, xss, database, cache, performance, frontend-build, backend-build, lint]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture
+          POSTGRES_DB: postgres
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fixture -d postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Check tracked secret files
+        run: node scripts/check-secret-files.mjs --index
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm --prefix backend ci
+      - name: Create isolated database configuration
+        run: |
+          printf '%s\n' 'DATABASE_URL=postgresql://fixture:fixture@127.0.0.1:5433/postgres' 'REDIS_URL=redis://127.0.0.1:6379/15' > backend/.env
+      - name: Run automated tests
+        if: ${{ (inputs.suite || 'all-checks') == 'all-checks' }}
+        run: node scripts/qa-runner.mjs --suite all-tests
+      - name: ESLint
+        if: ${{ !cancelled() && (inputs.suite || 'all-checks') == 'all-checks' }}
+        run: node scripts/qa-runner.mjs --suite lint
+      - name: Fastify backend build
+        if: ${{ !cancelled() && (inputs.suite || 'all-checks') == 'all-checks' }}
+        run: node scripts/qa-runner.mjs --suite backend-build
+      - name: Next.js typecheck and production build
+        if: ${{ !cancelled() && (inputs.suite || 'all-checks') == 'all-checks' }}
+        run: node scripts/qa-runner.mjs --suite frontend-build
+      - name: Execute selected individual suite
+        if: ${{ inputs.suite != '' && inputs.suite != 'all-checks' }}
+        env:
+          QA_SUITE: ${{ inputs.suite }}
+        run: node scripts/qa-runner.mjs --suite "$QA_SUITE"
+      - name: Retain actual test and build reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-report-${{ github.run_id }}
+          path: .contentflow-verification/qa/runs/*.json
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: warn

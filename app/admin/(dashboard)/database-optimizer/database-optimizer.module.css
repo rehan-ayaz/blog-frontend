@@ -1,0 +1,56 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(210px, calc((100% - 48px) / 5))), 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--cf-border);
+  border-radius: 10px;
+}
+
+.cardHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--cf-accent-soft);
+  color: var(--cf-accent);
+}
+
+.card h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 14px;
+  color: var(--cf-title);
+}
+
+.card h3 span,
+.card p {
+  margin: 0;
+  color: var(--cf-muted);
+  font-size: 13px;
+}
+
+.card > button {
+  width: 100%;
+  justify-self: stretch;
+  justify-content: center;
+  text-align: center;
+}

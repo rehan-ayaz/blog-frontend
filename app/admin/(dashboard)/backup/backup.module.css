@@ -1,0 +1,45 @@
+.notice { padding: 1rem; border: 1px solid var(--cf-border, #d9e1eb); border-radius: .5rem; }
+.notice p { margin: .35rem 0 0; line-height: 1.5; }
+.field { display: grid; gap: .45rem; max-width: 38rem; font-weight: 600; }
+.field small, .subtext { font-weight: 400; opacity: .75; }
+.field input { width: 100%; box-sizing: border-box; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.card { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; padding: 1rem; border: 1px solid var(--cf-border, #d9e1eb); border-radius: .5rem; }
+.card h3, .card p { margin: 0; }
+.card p { line-height: 1.5; flex: 1; }
+.card input, .card progress { max-width: 100%; }
+.tableWrap { overflow-x: auto; }
+.table { border-collapse: collapse; width: 100%; text-align: start; }
+.table th, .table td { padding: .85rem .65rem; border-bottom: 1px solid var(--cf-border, #d9e1eb); vertical-align: top; }
+.table th { white-space: nowrap; }
+.subtext { display: block; font-size: .8rem; margin-top: .25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .45rem; min-width: 15rem; }
+
+/* Backup form controls use the same theme variables in light and dark modes. */
+.passphraseWrap { position:relative; min-width:0; }
+.passphraseWrap input { padding-right:46px !important; }
+.eye { position:absolute; right:7px; top:0; bottom:0; margin:auto 0; width:34px; height:32px; display:grid; place-items:center; padding:0; border:0; border-radius:6px; cursor:pointer; color:var(--cf-muted, #708097); background:transparent; }
+.eye:hover:not(:disabled) { color:var(--cf-accent, #4955d8); background:var(--cf-accent-soft, #edf0ff); }
+.eye:disabled { opacity:.5; cursor:not-allowed; }
+.eye:focus-visible,.dropzone:focus-visible,.removeFile:focus-visible { outline:2px solid var(--cf-accent, #4955d8); outline-offset:2px; }
+.uploadField { width:100%; min-width:0; display:grid; gap:.65rem; }
+.nativeFile { display:none; }
+.dropzone { display:flex; width:100%; min-width:0; align-items:center; gap:.85rem; padding:1rem; text-align:left; border:1.5px dashed var(--cf-border-hover, #bdc4d8); border-radius:10px; background:var(--cf-surface-muted, #f8f9fc); color:var(--cf-text, #2c3b54); cursor:pointer; font:inherit; transition:border-color 150ms,background 150ms; }
+.dropzone:hover:not(:disabled),.dropzone[data-dragging="true"] { border-color:var(--cf-accent, #4955d8); background:var(--cf-accent-soft, #edf0ff); }
+.dropzone:disabled { opacity:.6; cursor:not-allowed; }
+.uploadIcon { display:grid; place-items:center; flex:0 0 46px; width:46px; height:46px; border-radius:10px; background:var(--cf-accent-soft, #edf0ff); color:var(--cf-accent, #4955d8); }
+.uploadPrompt { flex:1; min-width:0; display:grid; gap:.3rem; }
+.uploadPrompt strong { font-size:.9rem; font-weight:650; color:var(--cf-text, #2c3b54); }
+.uploadPrompt span { color:var(--cf-muted, #67738b); font-size:.77rem; line-height:1.4; }
+.uploadBrowse { flex:0 0 auto; padding:.45rem .7rem; border:1px solid var(--cf-border, #d9e1eb); border-radius:6px; background:var(--cf-surface, #fff); color:var(--cf-accent, #4955d8); font-size:.78rem; font-weight:650; }
+.fileDetails { display:flex; align-items:center; gap:.65rem; min-width:0; color:var(--cf-accent, #4955d8); border:1px solid var(--cf-border,#d9e1eb); background:var(--cf-surface, #fff); border-radius:8px; padding:.7rem .75rem; }
+.fileName { flex:1; min-width:0; display:grid; gap:.2rem; color:var(--cf-text,#2c3b54); }
+.fileName strong { overflow-wrap:anywhere; font-size:.82rem; }
+.fileName small { color:var(--cf-muted,#67738b); font-size:.75rem; }
+.removeFile { flex:0 0 30px; width:30px; height:30px; display:grid; place-items:center; border:none; border-radius:6px; background:transparent; color:var(--cf-muted, #708097); cursor:pointer; }
+.removeFile:hover:not(:disabled) { color:var(--cf-accent,#4955d8); background:var(--cf-accent-soft,#edf0ff); }
+.removeFile:disabled { opacity:.5; cursor:not-allowed; }
+.fileError { color:#c63e3e; font-size:.8rem; }
+.progress { width:100%; display:grid; gap:.4rem; color:var(--cf-muted,#67738b); font-size:.8rem; }
+.progress progress { width:100%; accent-color:var(--cf-accent,#4955d8); }
+@media(max-width:440px) { .dropzone { gap:.65rem; padding:.75rem; } .uploadBrowse { display:none; } .uploadIcon { flex-basis:38px; width:38px; height:38px; } }

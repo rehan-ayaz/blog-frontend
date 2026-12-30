@@ -1,0 +1,94 @@
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+  container-type: inline-size;
+  container-name: qa-dashboard;
+}
+.page > * { min-width: 0; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--cf-border); padding-bottom: 8px; }
+.tabs a { padding: 9px 14px; border-radius: 7px; color: inherit; text-decoration: none; font-weight: 600; }
+.tabs a[aria-current=page] { background: var(--cf-accent); color: var(--cf-on-accent, #fff); }
+.panel, .card { background: var(--cf-surface); color: inherit; border: 1px solid var(--cf-border); border-radius: 14px; min-width: 0; max-width: 100%; }
+.panel { padding: 20px; }
+.panel > :global(.cf-panel-header) { padding: 0; margin: 0 0 18px; border: 0; min-height: 0; background: transparent; }
+.panel h3 { font-size: 0.98rem; line-height: 1.45; margin: 22px 0 10px; overflow-wrap: anywhere; }
+.panel h3:first-of-type { margin-top: 18px; }
+.panel p { margin: 8px 0; line-height: 1.55; overflow-wrap: anywhere; }
+.cards, .suites, .vitalsGrid, .metricGrid, .cacheGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.card { padding: 16px; display: flex; flex-direction: column; gap: 9px; align-items: flex-start; justify-content: flex-start; overflow-wrap: anywhere; }
+.card > * { max-width: 100%; min-width: 0; }
+.card > span:not(:global(.cf-badge)), .card small, .suite small { color: var(--cf-muted); line-height: 1.5; }
+.card strong { font-size: clamp(1.18rem, 2.15cqi, 1.65rem); font-weight: 700; line-height: 1.3; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.card > button { margin-top: auto; align-self: flex-start; }
+.card :global(.cf-badge) { width: fit-content; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.metricGrid .card, .cacheGrid .card { min-height: 96px; justify-content: space-between; }
+.vitalsGrid .card { min-height: 136px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 16px; min-width: 0; }
+.toolbar > * { min-width: 0; max-width: 100%; }
+.toolbar input, .toolbar select { flex: 1 1 180px; width: min(100%, 320px); max-width: 320px; }
+.toolbar small { color: var(--cf-muted); overflow-wrap: anywhere; }
+.suite { border: 1px solid var(--cf-border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.suite strong { line-height: 1.35; }
+.suite small { flex: 1; }
+.suite button { margin-top: 4px; }
+.suite[data-running="true"] { border-color: var(--cf-accent); background: var(--cf-accent-soft); }
+.table { overflow-x: auto; min-width: 0; max-width: 100%; overscroll-behavior-inline: contain; border: 1px solid var(--cf-border); border-radius: 10px; }
+.table table { width: 100%; border-collapse: collapse; text-align: left; }
+.table td, .table th { padding: 12px 14px; border-bottom: 1px solid var(--cf-border); white-space: nowrap; vertical-align: middle; }
+.table th { background: var(--cf-surface-muted); font-weight: 600; color: var(--cf-muted); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table > p { padding: 0 14px; }
+.report { margin-top: 16px; border-top: 1px solid var(--cf-border); padding-top: 14px; min-width: 0; }
+.panel details { min-width: 0; max-width: 100%; margin: 8px 0; }
+.panel details > summary { grid-template-columns: minmax(0, 1fr) 28px; }
+.panel details > summary::after { grid-column: 2; grid-row: 1; }
+.summaryContent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.summaryContent > * { min-width: 0; max-width: 100%; }
+.panel pre { padding: 12px; background: var(--cf-surface-muted); overflow: auto; max-width: 100%; max-height: 360px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; border-radius: 8px; }
+.progress { padding: 16px; border: 1px solid var(--cf-border-hover, var(--cf-border)); border-radius: 10px; background: var(--cf-accent-soft); margin: 0 0 16px; display: grid; gap: 12px; min-width: 0; }
+.progressHeader { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.progressHeader > div { flex: 1; min-width: 0; }
+.progressHeader strong { display: block; line-height: 1.4; overflow-wrap: anywhere; }
+.progressHeader small { display: block; color: var(--cf-muted); margin-top: 4px; overflow-wrap: anywhere; }
+.progressCount { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--cf-accent); font-weight: 600; }
+.spinner { display: inline-block; width: 17px; height: 17px; flex: 0 0 17px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; color: var(--cf-accent); animation: qa-spin .8s linear infinite; }
+.progressHeader .spinner { width: 26px; height: 26px; flex-basis: 26px; border-width: 3px; }
+.progressTrack { height: 7px; width: 100%; overflow: hidden; position: relative; border-radius: 999px; background: color-mix(in srgb, var(--cf-accent) 16%, var(--cf-surface)); }
+.progressFill { height: 100%; background: var(--cf-accent); border-radius: inherit; transition: width .35s ease; display: block; }
+.indeterminate { width: 35%; animation: qa-slide 1.35s ease-in-out infinite; }
+.loadingRow { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--cf-muted); padding: 8px 0; }
+.activeButton { color: var(--cf-accent); }
+@keyframes qa-spin { to { transform: rotate(360deg); } }
+@keyframes qa-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@container qa-dashboard (min-width: 480px) {
+  .cards, .suites, .vitalsGrid, .metricGrid, .cacheGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container qa-dashboard (min-width: 760px) {
+  .cards, .cacheGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .suites, .vitalsGrid, .metricGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container qa-dashboard (min-width: 1120px) {
+  .suites { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vitalsGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@container qa-dashboard (min-width: 1380px) { .metricGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@container qa-dashboard (max-width: 479px) {
+  .panel, .card, .suite { padding: 13px; }
+  .toolbar input, .toolbar select { flex-basis: 100%; max-width: 100%; }
+  .progressHeader { flex-wrap: wrap; }
+  .progressCount { margin-left: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .indeterminate { animation: none; }
+  .progressFill { transition: none; }
+}

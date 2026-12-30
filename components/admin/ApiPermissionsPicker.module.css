@@ -1,0 +1,99 @@
+.picker {
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picker > legend {
+  padding: 0;
+  margin-block-end: 8px;
+  color: var(--cf-title);
+  font-weight: 650;
+}
+
+.toolbar, .sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.toolbar { min-inline-size: 0; }
+.toolbar p, .note { margin: 0; }
+.total { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.section {
+  min-inline-size: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.sectionTitle { color: var(--cf-title); font-size: 13px; font-weight: 650; }
+.summary { cursor: pointer; margin: 0; }
+.summaryContent { display: inline-flex; flex-wrap: wrap; gap: 4px 9px; align-items: baseline; }
+.modeHint { margin: 0; }
+
+.actionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 4px 12px;
+  margin-block-start: 9px;
+}
+
+.action {
+  min-inline-size: 0;
+  min-block-size: 30px;
+  align-items: flex-start;
+  padding-block: 5px;
+}
+.action span, .fieldLabel, .optionText { min-inline-size: 0; overflow-wrap: anywhere; }
+
+.rows {
+  display: grid;
+  min-inline-size: 0;
+  margin-block-start: 7px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(78px, max-content) minmax(78px, max-content);
+  align-items: center;
+  column-gap: 8px;
+  min-inline-size: 0;
+  border-block-start: 1px solid var(--cf-border);
+  padding-block: 7px;
+}
+
+.rowCheck { width: max-content; max-width: 100%; white-space: nowrap; }
+.optionText { display: block; margin-block-start: 2px; line-height: 1.35; }
+.summaryList { min-width: 0; max-width: 100%; }
+.summaryList summary { cursor: pointer; white-space: normal; overflow-wrap: anywhere; }
+.summaryList ul { margin: 4px 0 0; padding-inline-start: 16px; }
+.summaryList li { overflow-wrap: anywhere; }
+.permissionSelect { width: 100%; max-width: 100%; min-width: 0; }
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .section { padding: 9px; }
+  .row { grid-template-columns: minmax(0, 1fr) 58px 55px; column-gap: 6px; }
+  .rowCheck { gap: 4px; }
+}
+
+@media (max-width: 350px) {
+  .row { grid-template-columns: minmax(0, 1fr) 1fr; align-items: start; row-gap: 6px; }
+  .fieldLabel { grid-column: 1 / -1; }
+}

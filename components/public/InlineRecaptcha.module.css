@@ -1,0 +1,48 @@
+/* Match the available form width without switching to the tall compact widget. */
+.root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.widget {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  overflow: visible;
+}
+
+.widget iframe {
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent;
+  border-radius: 3px;
+  vertical-align: top;
+}
+
+/* Google's dark checkbox iframe has a narrow pale edge on the outer right/bottom.
+   Trim only that outer two-pixel gutter; leave all controls, text and branding intact. */
+.widget[data-widget-theme="dark"] iframe {
+  color-scheme: dark;
+  background: #222;
+  clip-path: inset(0 2px 2px 0 round 3px);
+}
+
+.viewport {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  line-height: 0;
+}
+
+.root[data-full-width] .widget iframe {
+  clip-path: none;
+}

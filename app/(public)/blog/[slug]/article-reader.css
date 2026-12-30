@@ -1,0 +1,220 @@
+.cf-article-reader {
+  --cf-reader-accent: var(--cf-primary, #2f2fe4);
+  --cf-reader-card: var(--cf-site-section, #fafafa);
+  --cf-reader-surface: var(--cf-site-surface, #fff);
+  --cf-reader-ink: var(--cf-site-heading, #171747);
+  --cf-reader-divider: 1px solid var(--cf-divider, #e6e7ed);
+  --cf-reader-hover: color-mix(in srgb, var(--cf-reader-accent) 10%, var(--cf-reader-surface));
+  --cf-reader-track: color-mix(in srgb, var(--cf-reader-ink) 42%, var(--cf-reader-surface));
+  container-type: inline-size;
+  margin-block: 16px;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.cf-article-reader:has([aria-expanded="true"]) { position: relative; z-index: 2; }
+
+.cf-article-reader-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cf-reader-card);
+  color: var(--cf-reader-ink);
+}
+
+.cf-article-reader-actions,
+.cf-article-reader-timeline,
+.cf-article-reader-volume,
+.cf-article-reader-selectors {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cf-article-reader-timeline { flex: 1 1 124px; }
+.cf-article-reader-time { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cf-article-reader-selectors { padding-inline-start: 12px; border-inline-start: var(--cf-reader-divider); }
+
+.cf-article-reader-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cf-article-reader-primary {
+  width: 44px;
+  height: 44px;
+  border-color: currentColor;
+  background: var(--cf-reader-surface);
+  color: var(--cf-reader-ink);
+}
+
+.cf-article-reader-button:hover:enabled { background: var(--cf-reader-hover); }
+.cf-article-reader-button:disabled { opacity: .55; cursor: not-allowed; }
+.cf-article-reader-volume input { width: 62px; }
+
+.cf-reader-selector {
+  position: relative;
+  min-width: 0;
+}
+
+.cf-reader-chevron,
+.cf-reader-mic {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cf-reader-chevron { inset-inline-end: 10px; }
+.cf-reader-mic { inset-inline-start: 10px; }
+
+.cf-reader-selector-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 5px 29px 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cf-reader-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cf-reader-selector-value { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cf-reader-selector-trigger:disabled { cursor: not-allowed; }
+.cf-article-reader-voice { width: 128px; }
+.cf-article-reader-voice .cf-reader-selector-trigger { padding-inline-start: 30px; }
+
+.cf-article-reader :is(button, input):focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.cf-article-reader :is(button, input):focus-visible {
+  outline: 2px solid var(--cf-reader-ink);
+  outline-offset: 2px;
+}
+
+.cf-article-reader .cf-reader-selector-trigger:focus-visible {
+  outline: none;
+  background: var(--cf-reader-hover);
+  text-decoration: underline;
+}
+
+.cf-reader-selector-trigger[aria-expanded="true"] { background-color: var(--cf-reader-hover); }
+
+.cf-reader-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  min-width: 100%;
+  max-height: min(16rem, 40vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cf-reader-surface);
+  color: var(--cf-reader-ink);
+  font-size: 13px;
+}
+
+.cf-article-reader-voice .cf-reader-menu {
+  inset-inline: auto 0;
+  width: min(18rem, 100cqw - 26px);
+}
+
+.cf-reader-menu [role="option"] {
+  position: relative;
+  padding: 8px 10px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.cf-reader-selector:not(.cf-article-reader-voice) .cf-reader-menu { width: max-content; }
+.cf-reader-selector:not(.cf-article-reader-voice) .cf-reader-menu [role="option"] {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.cf-reader-menu [aria-selected="true"] { background: var(--cf-reader-hover); font-weight: 600; }
+.cf-reader-menu [role="option"]:hover,
+.cf-reader-menu [data-highlighted="true"]:not([aria-selected="true"]) { background: var(--cf-reader-hover); }
+
+.cf-article-reader-timeline input {
+  flex: 1 1 0;
+  min-width: 32px;
+  width: 100%;
+}
+
+.cf-article-reader input[type="range"] {
+  appearance: none;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--cf-reader-accent);
+  background: transparent;
+  color-scheme: light;
+  cursor: pointer;
+}
+.cf-article-reader input[type="range"]:disabled { cursor: default; }
+.cf-article-reader input[type="range"]::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cf-reader-accent) var(--cf-reader-fill, 0%), var(--cf-reader-track) var(--cf-reader-fill, 0%));
+}
+.cf-article-reader input[type="range"]::-moz-range-track {
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cf-reader-accent) var(--cf-reader-fill, 0%), var(--cf-reader-track) var(--cf-reader-fill, 0%));
+}
+.cf-article-reader input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cf-reader-ink);
+}
+.cf-article-reader input[type="range"]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cf-reader-ink);
+}
+.cf-article-reader-status { min-height: 1.4em; margin: 5px 0 0; padding-inline: 13px; font-size: 13px; }
+
+@container (max-width: 620px) {
+  .cf-article-reader-controls { flex-wrap: wrap; }
+  .cf-article-reader-selectors {
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+  }
+}
+@container (max-width: 430px) {
+  .cf-article-reader-volume { margin-inline-end: auto; }
+  .cf-article-reader-voice { width: 116px; }
+}
+
+html[data-theme="dark"] .cf-article-reader input[type="range"] { color-scheme: dark; }

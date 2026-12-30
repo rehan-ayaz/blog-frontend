@@ -1,0 +1,49 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cf-site-text, #66758a);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.item,
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.link {
+  color: inherit;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.link:is(:hover, :focus-visible) {
+  color: var(--cf-primary);
+}
+
+.avatar,
+.iconBadge {
+  flex: none;
+}
+
+.iconBadge {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--cf-primary);
+  background: color-mix(in srgb, var(--cf-primary) 10%, var(--cf-white));
+}
+
+.iconBadge svg { width: 14px; height: 14px; }
+

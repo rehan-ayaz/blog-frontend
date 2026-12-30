@@ -1,0 +1,22 @@
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: var(--cf-social-mark-size, 22px);
+  height: var(--cf-social-mark-size, 22px);
+  flex: none;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.ink {
+  background-color: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.letter {
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1;
+}
